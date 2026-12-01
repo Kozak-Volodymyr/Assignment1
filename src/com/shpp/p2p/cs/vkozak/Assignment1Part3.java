@@ -7,11 +7,22 @@ public class Assignment1Part3 extends SuperKarel {
     @Override
     public void run() throws Exception {
         putBeeper();
+        checkIfWorldIsOneLineHigh();
         while (frontIsClear()) {
             makeColumnForChessboard();
             makeTurnToNorth();
             checkAndMoveDirection();
 
+        }
+    }
+
+    /**
+     * Checks if world is only has dimension one line is horyzont and has diferent height (1x2..1x10...)
+     **/
+    private void checkIfWorldIsOneLineHigh() throws Exception {
+        if (frontIsBlocked()) {
+            turnLeft();
+            makeColumnForChessboard();
         }
     }
 
